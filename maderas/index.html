@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maderera La Herradura - Cotizá tus maderas</title>
+<link rel="icon" type="image/png" href="../images/LogoLaHerradura.png">
+<link rel="apple-touch-icon" href="../images/LogoLaHerradura.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
@@ -43,7 +45,7 @@ main{margin-top:70px}
 .card:hover{transform:translateY(-8px);border-color:var(--miel)}
 .ico{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:rgba(200,131,58,.14);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
 .card h3{color:var(--roble);font-size:1.5rem;margin-bottom:6px}
-.card p{font-size:.88rem;color:#555;margin-bottom:12px}
+.card p{font-size:.88rem;color:#2f241d;margin-bottom:12px}
 .desde{color:var(--cedro);font-weight:700;margin-bottom:12px}
 .btn{display:block;background:var(--miel);color:#fff;font-weight:600;padding:12px;border-radius:10px;border:none;width:100%;font-size:.95rem;transition:.3s}
 .card:hover .btn{background:var(--cedro)}
@@ -52,7 +54,20 @@ main{margin-top:70px}
 .fb .ph{font-size:3rem}
 .fb .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2s ease-in-out}
 .fb .sl.on{opacity:1}
-.card.mini{cursor:default}.card.mini:hover{transform:none;border-color:var(--arena)}
+.card.mini{cursor:default;padding:16px}.card.mini:hover{transform:none;border-color:var(--arena)}
+.card.mini .fb{height:140px}
+.card.mini h3{font-size:1.2rem;margin-bottom:10px}
+.carp-sub{color:#2f241d;font-size:.92rem;margin:6px 0 16px}
+.carp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+/* GALERIA DE FOTOS DE CARPINTERIA */
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+.gal-item{position:relative;height:250px;border-radius:16px;overflow:hidden;border:2px solid var(--arena);background:#e8dfd1;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:.25s}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-item.destacada{border:3px solid #25D366;box-shadow:0 0 0 4px rgba(37,211,102,.32),0 10px 25px rgba(0,0,0,.35)}
+.gal-badge{position:absolute;top:10px;left:10px;background:rgba(28,18,10,.82);color:#fff;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px}
+.gal-item.destacada .gal-badge{background:#25D366;color:#fff}
+.gal-cta{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(37,211,102,.96);color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:.9rem;padding:10px 12px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:.2s}
+.gal-cta:hover{background:#1da851;transform:translateY(-2px)}
 /* CALCULADORA */
 .calc{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .calc label{font-size:.82rem;font-weight:700;color:var(--roble)}
@@ -63,6 +78,7 @@ main{margin-top:70px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);z-index:2000;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .modal.on{display:flex}
 .box{background:rgba(250,246,238,.98);color:var(--carbon);border:2px solid var(--miel);border-radius:22px;padding:28px;width:100%;max-width:640px;margin:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.box.wide{max-width:860px}
 .x{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;border:none;background:#e0d8cc;color:var(--roble);font-weight:700}
 .x:hover{background:var(--cedro);color:#fff}
 .box h2{color:var(--roble);font-size:1.8rem;padding-right:40px}
@@ -73,7 +89,7 @@ main{margin-top:70px}
 .chip{background:rgba(200,131,58,.15);color:var(--roble);border-radius:20px;padding:4px 12px;font-size:.82rem;font-weight:600}
 .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .op{background:#fff;border:2px solid var(--arena);border-radius:14px;padding:14px 8px;text-align:center;font-weight:700;font-size:1.05rem;color:var(--roble);transition:.2s}
-.op small{display:block;font-weight:500;font-size:.75rem;color:#777;margin-top:2px}
+.op small{display:block;font-weight:500;font-size:.75rem;color:#3d3027;margin-top:2px}
 .op:hover{border-color:var(--miel);background:#fff7ea;transform:translateY(-2px)}
 .atras{background:none;border:none;color:var(--cedro);font-weight:600;margin-top:16px;font-size:.9rem}
 .cant{display:flex;align-items:center;gap:8px;margin:14px 0}
@@ -83,22 +99,22 @@ main{margin-top:70px}
 .pr{border-radius:14px;padding:12px;text-align:center;border:2px solid var(--arena);background:#fff}
 .pr.l{border-color:var(--miel);background:#fff7ea}
 .pr small{display:block;font-size:.72rem;text-transform:uppercase;font-weight:700;color:var(--roble)}
-.pr b{font-size:1.4rem;color:var(--cedro)}.pr.l b{font-size:1.6rem}.pr em{display:block;font-size:.78rem;font-style:normal;color:#666}
-.nota{font-size:.78rem;color:#777;margin-bottom:12px}
+.pr b{font-size:1.4rem;color:var(--cedro)}.pr.l b{font-size:1.6rem}.pr em{display:block;font-size:.78rem;font-style:normal;color:#3d3027}
+.nota{font-size:.78rem;color:#3d3027;margin-bottom:12px}
 .go{background:var(--miel);color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:1rem}
 .go:hover{background:var(--cedro)}.go:disabled{opacity:.5}
 /* CARRITO */
 .fab{position:fixed;right:20px;bottom:20px;z-index:1500;width:60px;height:60px;border-radius:50%;background:var(--miel);border:3px solid var(--crema);font-size:1.6rem;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .bdg{position:absolute;top:-6px;right:-6px;background:var(--roble);color:#fff;font-size:.75rem;font-weight:700;min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--crema)}
 .it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e0d8cc}
-.it h4{font-size:1rem;color:var(--roble)}.it span{font-size:.82rem;color:#666}
+.it h4{font-size:1rem;color:var(--roble)}.it span{font-size:.82rem;color:#3d3027}
 .it .del{background:none;border:none;color:#b00;font-size:1.3rem}
 .env{background:#f3ece0;border-radius:14px;padding:14px;margin:14px 0}
 .env label{font-weight:700;font-size:.88rem;color:var(--roble)}
 .env select,.env input{width:100%;padding:10px;margin-top:6px;border:2px solid var(--arena);border-radius:10px;font-size:.9rem;background:#fff}
 .tot{display:flex;justify-content:space-between;font-size:.95rem;padding:4px 0}
 .tot.g{font-size:1.2rem;font-weight:700;color:var(--cedro)}
-.vacio{text-align:center;padding:30px 0;color:#777}
+.vacio{text-align:center;padding:30px 0;color:#3d3027}
 .wsp{background:#25D366;color:#fff;margin-top:12px}.wsp:hover{background:#1da851}
 /* CONTACTO */
 .cwrap{display:flex;max-width:1100px;margin:0 auto;gap:60px;align-items:center;justify-content:space-between}
@@ -149,11 +165,6 @@ footer{text-align:center;padding:22px;font-size:.82rem;color:var(--arena);backgr
   <div class="grid" id="grid"></div>
 </section>
 
-<section class="sec" id="carpinteria">
-  <div class="sec-h"><p class="sub">Carpintería a pedido</p><h2>Lo que ya hicimos</h2><p style="color:var(--arena);max-width:620px;margin:8px auto 0">Fabricamos a pedido, según lo que imagines. Mirá algunos de nuestros trabajos y contanos qué necesitás.</p></div>
-  <div class="grid" id="gCarp"></div>
-</section>
-
 <section class="sec" id="contacto">
   <div class="sec-h"><p class="sub">Contacto</p><h2>¿Dudas? Escribinos</h2></div>
   <div class="cwrap">
@@ -182,6 +193,29 @@ footer{text-align:center;padding:22px;font-size:.82rem;color:var(--arena);backgr
     <div class="dots" id="wD"></div>
     <div class="chips" id="wC"></div>
     <div id="wB"></div>
+  </div>
+</div>
+
+<!-- CARPINTERÍA A PEDIDO -->
+<div class="modal" id="mCarp" onclick="if(event.target===this)cerrar('mCarp')">
+  <div class="box wide">
+    <button class="x" onclick="cerrar('mCarp')">✕</button>
+    <p class="sub">Carpintería a pedido</p>
+    <h2>Lo que ya hicimos</h2>
+    <p class="carp-sub">Fabricamos a pedido, según lo que imagines. Abrí la galería de cada trabajo y elegí el modelo que te guste.</p>
+    <div class="carp-grid" id="gCarp"></div>
+  </div>
+</div>
+
+<!-- GALERÍA DE FOTOS DE CARPINTERÍA -->
+<div class="modal" id="mGal" onclick="if(event.target===this)cerrar('mGal')">
+  <div class="box wide">
+    <button class="x" onclick="cerrar('mGal')">✕</button>
+    <p class="sub">Galería de trabajos</p>
+    <h2 id="gT"></h2>
+    <p class="carp-sub">Tocá <b>"Quiero algo así"</b> sobre la foto que te guste para enviarnos ese modelo exacto por WhatsApp.</p>
+    <div id="gB"></div>
+    <button class="atras" onclick="cerrar('mGal');abrirCarp()">← Volver a Carpintería a pedido</button>
   </div>
 </div>
 
@@ -241,6 +275,7 @@ const CAT = [
 
 /* Trabajos de carpintería. Fotos: nombre1, nombre2... (ver instrucciones) */
 const CARP = [
+  { n:'Puertas y aberturas', f:'puertasyaberturas', i:'🪟' },
   { n:'Tranqueras y portones', f:'tranqueras', i:'🚧' },
   { n:'Puertas granero', f:'puertasgranero', i:'🚪' },
   { n:'Mesas, mesitas y bancos', f:'mesas', i:'🪑' },
@@ -299,24 +334,62 @@ function desdeDe(p){
 }
 $('grid').innerHTML = CAT.map(p=>{
   const carp=p.tipo==='consulta';
-  const precio = carp ? '<div class="desde">Hecho a pedido</div>' : `<div class="desde">Desde ${$$(desdeDe(p)*LISTA)}</div>`;
-  const clic = carp ? `onclick="location.hash='carpinteria'"` : `onclick="abrir('${p.id}')"`;
+  const precio = carp ? '<div class="desde">Hecho a pedido</div>' : `<div class="desde">Desde ${$$(desdeDe(p))}</div>`;
+  const clic = carp ? `onclick="abrirCarp()"` : `onclick="abrir('${p.id}')"`;
   return `<div class="card" ${clic}><div><div class="fb" data-f="${p.fotos}"><span class="ph">${p.icono}</span></div><h3>${p.nombre}</h3><p>${p.desc}</p></div><div>${precio}<span class="btn">${carp?'Ver trabajos →':'Cotizar →'}</span></div></div>`;
 }).join('');
-$('gCarp').innerHTML = CARP.map(c=>{
-  const msg=encodeURIComponent('Hola! Quiero consultar por: '+c.n+'.');
-  return `<div class="card mini"><div><div class="fb" data-f="${c.f}"><span class="ph">${c.i}</span></div><h3>${c.n}</h3></div><a class="btn" style="text-decoration:none;text-align:center" target="_blank" href="https://wa.me/${WSP}?text=${msg}">Quiero algo así →</a></div>`;
-}).join('');
+$('gCarp').innerHTML = CARP.map(c=>`<div class="card mini"><div><div class="fb" data-f="${c.f}"><span class="ph">${c.i}</span></div><h3>${c.n}</h3></div><button class="btn" onclick="abrirGaleria('${c.f}')">Galería de fotos →</button></div>`).join('');
 document.querySelectorAll('.fb').forEach(b=>montarFotos(b,b.dataset.f));
 $('zona').innerHTML = ZONAS.map(g=>`<optgroup label="${g[0]}">${g[1].map(z=>`<option value="${z[1]}">${z[0]}${z[1]?' (aprox. '+$$(z[1])+')':''}</option>`).join('')}</optgroup>`).join('');
+
+/* Galería de fotos de carpintería con link directo a cada foto */
+function linkFoto(base, num){
+  const url = new URL(location.href);
+  url.hash = `carp-${base}-${num}`;
+  return url.toString();
+}
+async function abrirGaleria(base, fotoDestacada=0){
+  const item = CARP.find(c=>c.f===base);
+  if(!item) return;
+  cerrar('mCarp');
+  $('gT').textContent = item.n;
+  $('gB').innerHTML = '<div class="vacio">Cargando galería...</div>';
+  $('mGal').classList.add('on');
+  const fotos = await buscarFotos(base);
+  if(!fotos.length){
+    const msg = encodeURIComponent(`Hola! Quiero consultar por: ${item.n}.\n\nLink de referencia: ${linkFoto(base,1)}`);
+    $('gB').innerHTML = `<div class="vacio"><div style="font-size:3rem;margin-bottom:8px">${item.i}</div>Todavía no subimos fotos de esta categoría.<br><br><a class="btn" style="max-width:280px;margin:0 auto;text-decoration:none;background:#25D366" target="_blank" href="https://wa.me/${WSP}?text=${msg}">💬 Quiero algo así →</a></div>`;
+    return;
+  }
+  $('gB').innerHTML = `<div class="gal-grid">${fotos.map((src,idx)=>{
+    const num = idx + 1;
+    const dest = fotoDestacada === num;
+    const ref = linkFoto(base, num);
+    const msg = encodeURIComponent(`Hola! Quiero algo así:\n🪵 *${item.n}* (Foto #${num})\n🔗 Ver foto exacta: ${ref}`);
+    return `<div class="gal-item${dest?' destacada':''}" id="gal-foto-${num}">
+      <span class="gal-badge">${dest?'⭐ Foto seleccionada · #'+num:'Foto #'+num}</span>
+      <img src="${src}" alt="${item.n} - Foto ${num}">
+      <a class="gal-cta" target="_blank" href="https://wa.me/${WSP}?text=${msg}">💬 Quiero algo así</a>
+    </div>`;
+  }).join('')}</div>`;
+  if(fotoDestacada){
+    setTimeout(()=>{ const el=$('gal-foto-'+fotoDestacada); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },120);
+  }
+}
+function revisarHashCarp(){
+  const m = location.hash.match(/^#carp-([a-z0-9]+)-(\d+)$/i);
+  if(m) abrirGaleria(m[1], parseInt(m[2],10));
+}
+window.addEventListener('hashchange', revisarHashCarp);
+revisarHashCarp();
 
 /* Asistente paso a paso */
 let P=null, sel=[], paso=0, cant=1;
 function pasos(p){
   if(p.tipo==='tir') return [
     {k:'Medida', q:'¿Qué medida necesitás? (en pulgadas)', o:()=>MEDIDAS.map(m=>({v:m,t:mTxt(m)}))},
-    {k:'Terminación', q:'¿En bruto o cepillado?', o:()=>[{v:'bruto',t:'En bruto',s:'Sin cepillar'},{v:'cep',t:'Cepillado',s:'Lisa, lista para usar'}]},
-    {k:'Largo', q:'¿Qué largo necesitás?', o:()=>LARGOS.map(l=>({v:l,t:lTxt(l),s:l>LARGO_BASE?'+25% por largo':''}))}
+    {k:'Largo', q:'¿Qué largo necesitás?', o:()=>LARGOS.map(l=>({v:l,t:lTxt(l),s:l>LARGO_BASE?'+25% por largo':''}))},
+    {k:'Terminación', q:'¿Cepillado o en bruto?', o:()=>[{v:'cep',t:'Cepillado',s:'Lisa, lista para usar'},{v:'bruto',t:'En bruto',s:'Sin cepillar'}]}
   ];
   if(p.tipo==='mach') return [{k:'Medida', q:p.q1, o:()=>Object.keys(p.precios).map(v=>({v,t:v,s:$$(p.precios[v])+' / m²'}))}];
   return [
@@ -324,13 +397,14 @@ function pasos(p){
     {k:'Calidad', q:'¿Qué calidad?', o:()=>Object.keys(p.precios[sel[0]]).map(v=>({v,t:v,s:$$(p.precios[sel[0]][v])}))}
   ];
 }
-function txtSel(i){ const v=sel[i]; if(P.tipo!=='tir') return v; return i===0?mTxt(v):i===1?(v==='bruto'?'En bruto':'Cepillado'):lTxt(v); }
+function txtSel(i){ const v=sel[i]; if(P.tipo!=='tir') return v; return i===0?mTxt(v):i===1?lTxt(v):(v==='bruto'?'En bruto':'Cepillado'); }
 function unitario(){
-  if(P.tipo==='tir'){ const [m,t,l]=sel; return P.pr[t][MEDIDAS.indexOf(m)]*l*(l>LARGO_BASE?RECARGO:1); }
+  if(P.tipo==='tir'){ const [m,l,t]=sel; return P.pr[t][MEDIDAS.indexOf(m)]*l*(l>LARGO_BASE?RECARGO:1); }
   if(P.tipo==='mach') return P.precios[sel[0]];
   return P.precios[sel[0]][sel[1]];
 }
 function abrir(id){ P=CAT.find(c=>c.id===id); sel=[]; paso=0; cant=1; $('wT').textContent=P.nombre; $('mWiz').classList.add('on'); dibujar(); }
+function abrirCarp(){ $('mCarp').classList.add('on'); }
 function cerrar(id){ $(id).classList.remove('on'); }
 function elegir(i){ const o=pasos(P)[paso].o()[i]; sel[paso]=o.v; sel.length=paso+1; paso++; dibujar(); }
 function atras(){ if(paso>0){ paso--; sel.length=paso; dibujar(); } }
