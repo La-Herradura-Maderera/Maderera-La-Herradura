@@ -1,1269 +1,409 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maderera La Herradura - Soluciones en Maderas</title>
-
-    <!-- IMPORTACIÓN DE FUENTES INSTITUCIONALES -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-
-    <style>
-        /* ==========================================
-           PALETA DE COLORES OFICIAL DE LA MARCA
-        ========================================== */
-        :root {
-            --roble-oscuro: #3B2210;
-            --pino-miel: #C8833A;
-            --cedro-calido: #A05C2C;
-            --arena-patagonica: #D9C4A0;
-            --crema-madera: #F2EAD8;
-            --carbon: #1C1C1B;
-            --blanco-suave: #FAF6EE;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Montserrat', system-ui, -apple-system, sans-serif;
-            background-color: var(--carbon);
-            color: var(--crema-madera);
-            overflow-x: hidden;
-            line-height: 1.5;
-        }
-
-        h1, h2, h3, h4, .logo, .carrito-titulo {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-        }
-
-        h1, h2, h3 { color: var(--crema-madera); }
-
-        .subtitle {
-            font-family: 'Segoe UI', 'Montserrat', sans-serif;
-            color: var(--pino-miel);
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* ==========================================
-           0. FONDO ROTATIVO GLOBAL
-        ========================================== */
-        .page-bg-slider {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .page-bg-slide {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transition: opacity 1.8s ease-in-out, transform 8s ease;
-            transform: scale(1);
-        }
-
-        .page-bg-slide.activa {
-            opacity: 1;
-            transform: scale(1.05);
-        }
-
-        .page-bg-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: -1;
-            background: linear-gradient(180deg, rgba(18, 10, 5, 0.4) 0%, rgba(18, 10, 5, 0.65) 100%);
-            pointer-events: none;
-        }
-
-        /* ==========================================
-           1. NAVBAR FIJA
-        ========================================== */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 8%;
-            background-color: rgba(28, 18, 10, 0.85);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0; left: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-            border-bottom: 1px solid rgba(200, 131, 58, 0.3);
-        }
-
-        .nav-volver {
-            color: var(--arena-patagonica);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 6px 14px;
-            border-radius: 20px;
-            border: 1px solid rgba(217, 196, 160, 0.2);
-            transition: all 0.3s ease;
-        }
-        .nav-volver:hover {
-            background: var(--pino-miel);
-            color: white;
-            border-color: var(--pino-miel);
-        }
-
-        .logo {
-            color: var(--crema-madera);
-            font-size: 1.25rem;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            text-transform: uppercase;
-        }
-
-        .logo:hover { color: var(--arena-patagonica); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            color: var(--crema-madera);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover { color: var(--pino-miel); }
-
-        .main-wrapper {
-            margin-top: 85px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ==========================================
-           2. HERO BANNER Y FLYER PROMOCIONAL
-        ========================================== */
-        .hero-section {
-            position: relative;
-            padding: 30px 8% 25px 8%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            border-bottom: 2px solid rgba(200, 131, 58, 0.4);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 800px;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 {
-            font-size: 3rem;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-shadow: 0 4px 16px rgba(0,0,0,0.9);
-        }
-
-        .hero-content p {
-            max-width: 680px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            color: var(--arena-patagonica);
-            line-height: 1.5;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
-        }
-
-        .promo-banner {
-            background: linear-gradient(135deg, rgba(200, 131, 58, 0.95), rgba(160, 92, 44, 0.95));
-            border: 2px solid var(--arena-patagonica);
-            border-radius: 18px;
-            padding: 18px 25px;
-            max-width: 850px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            position: relative;
-            z-index: 3;
-        }
-
-        .promo-banner-text h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .promo-banner-text p {
-            font-size: 0.9rem;
-            color: var(--crema-madera);
-            margin: 0;
-        }
-
-        .promo-btn-oferta {
-            background: var(--roble-oscuro);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            transition: background 0.3s;
-        }
-        .promo-btn-oferta:hover { background: var(--carbon); }
-
-        /* ==========================================
-           3. CATÁLOGO POR BLOQUES DE SOLUCIONES (GRID)
-        ========================================== */
-        .catalogo-section, .contacto {
-            padding: 60px 8%;
-            background-color: rgba(28, 18, 10, 0.60);
-            backdrop-filter: blur(6px);
-            position: relative;
-            border-bottom: 1px solid rgba(200, 131, 58, 0.2);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .section-header h2 {
-            font-size: 2.4rem;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .productos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1250px;
-            margin: 0 auto;
-        }
-
-        .producto-card {
-            background: rgba(250, 246, 238, 0.94);
-            border-radius: 20px;
-            padding: 25px;
-            border: 2px solid var(--arena-patagonica);
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .producto-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--pino-miel);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-        }
-
-        .producto-icon-box {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            background: rgba(200, 131, 58, 0.12);
-            width: 80px; height: 80px;
-            margin: 0 auto 15px auto;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 50%;
-        }
-
-        .producto-card h3 {
-            color: var(--roble-oscuro);
-            font-size: 1.6rem;
-            margin-bottom: 8px;
-        }
-
-        .producto-desc-breve {
-            font-size: 0.88rem;
-            color: #555;
-            margin-bottom: 15px;
-            line-height: 1.4;
-        }
-
-        .producto-precio {
-            color: var(--cedro-calido);
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-        }
-
-        .producto-btn {
-            background-color: var(--pino-miel);
-            color: white;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 12px;
-            border-radius: 10px;
-            display: block;
-            transition: background 0.3s;
-            box-shadow: 0 4px 10px rgba(200, 131, 58, 0.3);
-        }
-
-        .producto-card:hover .producto-btn { background-color: var(--cedro-calido); }
-
-        /* ==========================================
-           4. CONFIGURADOR MODAL FLOTANTE (CASCADA)
-        ========================================== */
-        .configurador-modal {
-            display: none;
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(6px);
-            z-index: 2000;
-            align-items: center; justify-content: center;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .configurador-modal.active { display: flex; }
-
-        .configurador-contenido {
-            background: rgba(250, 246, 238, 0.98);
-            color: var(--carbon);
-            border-radius: 22px;
-            padding: 30px;
-            max-width: 650px; width: 100%;
-            border: 2px solid var(--pino-miel);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-            position: relative;
-            margin: auto;
-        }
-
-        .modal-close-x {
-            position: absolute;
-            top: 20px; right: 25px;
-            background: #e0d8cc; color: var(--roble-oscuro);
-            border: none; width: 32px; height: 32px;
-            border-radius: 50%; font-weight: bold; font-size: 1rem;
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            transition: background 0.2s;
-        }
-        .modal-close-x:hover { background: var(--cedro-calido); color: white; }
-
-        .configurador-titulo {
-            color: var(--roble-oscuro);
-            font-size: 2rem;
-            margin-bottom: 6px;
-            padding-right: 30px;
-        }
-
-        .configurador-subdesc {
-            font-size: 0.9rem;
-            color: #555;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-
-        .paso-grupo { margin-bottom: 18px; }
-
-        .paso-label {
-            font-weight: 700;
-            color: var(--roble-oscuro);
-            margin-bottom: 6px;
-            display: block;
-            font-size: 0.92rem;
-        }
-
-        .opciones-grid {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .opcion-btn {
-            padding: 10px 16px;
-            border: 2px solid var(--arena-patagonica);
-            background: white;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--carbon);
-            transition: all 0.2s;
-        }
-
-        .opcion-btn:hover { border-color: var(--pino-miel); color: var(--pino-miel); }
-        .opcion-btn.active {
-            background: var(--pino-miel);
-            color: white;
-            border-color: var(--pino-miel);
-            box-shadow: 0 4px 10px rgba(200, 131, 58, 0.3);
-        }
-
-        .configurador-footer {
-            background: #f4ecdf;
-            padding: 15px 20px;
-            border-radius: 14px;
-            border: 1px solid var(--arena-patagonica);
-            margin-top: 20px;
-            margin-bottom: 15px;
-        }
-
-        .cantidad-precio-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .cuotas-info-box {
-            font-size: 0.85rem;
-            color: var(--cedro-calido);
-            font-weight: 600;
-            text-align: right;
-            border-top: 1px dashed var(--arena-patagonica);
-            padding-top: 6px;
-        }
-
-        .cantidad-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cant-btn {
-            width: 36px; height: 36px;
-            background: white; border: 1px solid var(--arena-patagonica);
-            border-radius: 8px; font-weight: bold; font-size: 1.1rem;
-            cursor: pointer; color: var(--roble-oscuro);
-        }
-        .cant-btn:hover { background: var(--pino-miel); color: white; }
-
-        .cant-input {
-            width: 55px; text-align: center;
-            padding: 8px; font-size: 1.1rem; font-weight: bold;
-            border: 1px solid var(--arena-patagonica);
-            border-radius: 8px; background: white;
-        }
-
-        .precio-final-parcial {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--cedro-calido);
-            font-family: 'Playfair Display', serif;
-        }
-
-        .btn-accion-modal {
-            width: 100%;
-            padding: 14px;
-            background-color: var(--pino-miel);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(200, 131, 58, 0.35);
-            transition: background 0.3s;
-            margin-bottom: 8px;
-        }
-        .btn-accion-modal:hover { background-color: var(--cedro-calido); }
-
-        .btn-cerrar-modal {
-            width: 100%;
-            padding: 10px;
-            background: #e0d8cc; border: none;
-            border-radius: 8px; cursor: pointer;
-            font-weight: 600; color: #555;
-        }
-        .btn-cerrar-modal:hover { background: #d0c5b5; }
-
-        /* ==========================================
-           5. CARRITO FLOTANTE Y MODAL
-        ========================================== */
-        .carrito-flotante {
-            position: fixed; bottom: 30px; right: 30px;
-            background: var(--pino-miel); color: white;
-            width: 68px; height: 68px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 1.8rem;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5); z-index: 1000;
-            transition: transform 0.3s, background 0.3s;
-        }
-        .carrito-flotante:hover { transform: scale(1.1); background: var(--cedro-calido); }
-        .carrito-badge {
-            position: absolute; top: -2px; right: -2px;
-            background: var(--cedro-calido); color: white;
-            width: 26px; height: 26px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: bold; border: 2px solid white;
-        }
-
-        .carrito-modal {
-            display: none; position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%; background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(6px); z-index: 2000;
-            align-items: center; justify-content: center; padding: 20px;
-            overflow-y: auto;
-        }
-        .carrito-modal.active { display: flex; }
-        .carrito-contenido {
-            background: var(--crema-madera); color: var(--carbon);
-            border-radius: 20px; padding: 30px; max-width: 620px; width: 100%;
-            max-height: 90vh; overflow-y: auto; border: 2px solid var(--pino-miel);
-            position: relative;
-            margin: auto;
-        }
-        .carrito-titulo { font-size: 2rem; color: var(--roble-oscuro); margin-bottom: 12px; text-align: center; }
-        
-        .envio-calculador-box {
-            background: #f4ecdf;
-            border: 1px solid var(--arena-patagonica);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-        }
-        .envio-calculador-box label {
-            font-weight: 700; color: var(--roble-oscuro); font-size: 0.9rem; display: block; margin-bottom: 6px;
-        }
-        .envio-calculador-box select, .envio-calculador-box input {
-            width: 100%; padding: 10px; border: 1px solid var(--arena-patagonica);
-            border-radius: 8px; font-size: 0.9rem; background: white; margin-bottom: 8px; color: var(--carbon);
-        }
-        .flete-estimado-texto {
-            font-size: 0.85rem; color: var(--cedro-calido); font-weight: 600; margin-top: 4px;
-        }
-
-        .aviso-pedido-especial {
-            font-size: 0.8rem; color: #666; background: rgba(200,131,58,0.1);
-            padding: 8px 12px; border-radius: 8px; margin-bottom: 15px; text-align: center;
-        }
-
-        .carrito-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--arena-patagonica); }
-        .carrito-item-info h4 { color: var(--roble-oscuro); font-size: 1.05rem; margin-bottom: 2px; }
-        .carrito-item-detalle { font-size: 0.82rem; color: #555; }
-        .carrito-item-precio { color: var(--cedro-calido); font-weight: bold; font-size: 1.05rem; }
-        .carrito-item-eliminar { background: #ff4d4d; color: white; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-left: 10px; }
-        .carrito-vacio { text-align: center; padding: 30px; color: #666; font-size: 1.05rem; }
-        .carrito-total { margin-top: 15px; padding-top: 12px; border-top: 2px solid var(--pino-miel); font-size: 1.3rem; font-weight: bold; text-align: right; color: var(--roble-oscuro); font-family: 'Playfair Display', serif; }
-        .carrito-acciones { display: flex; gap: 15px; margin-top: 20px; }
-        .btn-carrito-accion { flex: 1; padding: 15px; border: none; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; }
-        .btn-confirmar { background: #25D366; color: white; }
-        .btn-confirmar:hover { background: #20ba5a; }
-        .btn-cerrar-carrito { background: #e0d8cc; color: #333; }
-
-        /* ==========================================
-           6. CONTACTO CON CASTOR
-        ========================================== */
-        .contacto-grid {
-            display: flex; max-width: 1100px; margin: 0 auto;
-            gap: 60px; align-items: center; justify-content: space-between;
-        }
-        .contacto-info { flex: 1.2; }
-        .contacto-list { display: flex; flex-direction: column; gap: 18px; }
-        .contacto-item {
-            display: flex; align-items: center; gap: 20px;
-            background: rgba(255, 255, 255, 0.08); padding: 18px 24px;
-            border-radius: 16px; border: 1px solid rgba(200, 131, 58, 0.3);
-            text-decoration: none; color: var(--crema-madera); transition: all 0.3s;
-        }
-        .contacto-item.wsp-destacado { border: 1px solid #25D366; background: rgba(37, 211, 102, 0.12); }
-        .contacto-item:hover { transform: translateX(8px); background: rgba(200, 131, 58, 0.2); }
-        .contacto-icono { font-size: 1.6rem; }
-        .contacto-texto h4 { font-size: 0.95rem; text-transform: uppercase; color: var(--arena-patagonica); margin-bottom: 2px; }
-        .contacto-item.wsp-destacado .contacto-texto h4 { color: #25D366; }
-        .contacto-texto p { font-size: 1.05rem; font-weight: 600; }
-        .contacto-castor-box { flex: 0.8; display: flex; justify-content: center; align-items: center; }
-        .castor-img { max-width: 340px; width: 100%; height: auto; animation: flotarCastor 4s ease-in-out infinite; }
-        .castor-placeholder {
-            width: 280px; height: 280px; border: 2px dashed var(--pino-miel); border-radius: 50%;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            color: var(--arena-patagonica); text-align: center; padding: 20px; background: rgba(255,255,255,0.04);
-        }
-        @keyframes flotarCastor { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
-
-        .notificacion {
-            position: fixed; bottom: 110px; right: 30px;
-            background: var(--pino-miel); color: white; padding: 14px 22px;
-            border-radius: 12px; display: none; z-index: 2500; font-weight: 600;
-        }
-        .notificacion.show { display: block; animation: fadeIn 0.3s ease; }
-
-        footer {
-            background-color: rgba(18, 10, 5, 0.92); color: var(--arena-patagonica);
-            text-align: center; padding: 25px 20px; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        @media (max-width: 850px) {
-            .contacto-grid { flex-direction: column; }
-            .hero-content h1 { font-size: 2.3rem; }
-            .promo-banner { flex-direction: column; text-align: center; }
-            .nav-links { display: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maderera La Herradura - Cotizá tus maderas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--roble:#3B2210;--miel:#C8833A;--cedro:#A05C2C;--arena:#D9C4A0;--crema:#F2EAD8;--carbon:#1C1C1B;--suave:#FAF6EE}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Segoe UI','Montserrat',system-ui,sans-serif;background:var(--carbon);color:var(--crema);line-height:1.5;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700}
+button{font-family:inherit;cursor:pointer}
+.bg{position:fixed;inset:0;z-index:-2}
+.bg div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s}
+.bg div.on{opacity:1}
+.bg-ov{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,10,5,.5),rgba(18,10,5,.75))}
+/* NAV */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 6%;background:rgba(28,18,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,131,58,.3)}
+.volver{color:var(--arena);text-decoration:none;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.06);padding:6px 14px;border-radius:20px;border:1px solid rgba(217,196,160,.25);white-space:nowrap}
+.volver:hover{background:var(--miel);color:#fff}
+.logo{color:var(--crema);font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;text-decoration:none;font-size:1.1rem}
+.nav-r{display:flex;gap:20px;align-items:center}
+.nav-r a{color:var(--crema);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav-r a:hover{color:var(--miel)}
+.nav-cart{background:var(--miel);color:var(--carbon);border:none;border-radius:20px;padding:7px 14px;font-weight:700;font-size:.85rem}
+main{margin-top:70px}
+/* HERO */
+.hero{text-align:center;padding:50px 6% 28px;border-bottom:2px solid rgba(200,131,58,.4)}
+.sub{color:var(--miel);font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:2px}
+.hero h1{font-size:2.8rem;margin:8px 0 12px;text-shadow:0 4px 16px #000}
+.hero p{max-width:640px;margin:0 auto;color:var(--arena);font-size:1.05rem;text-shadow:0 2px 10px #000}
+.pasos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:700px;margin:18px auto 0;font-size:.78rem;color:var(--arena);opacity:.85}
+.paso{display:flex;align-items:center;gap:6px}
+.paso b{display:flex;width:20px;height:20px;border-radius:50%;background:rgba(200,131,58,.85);color:var(--carbon);align-items:center;justify-content:center;font-size:.7rem}
+/* CATALOGO */
+.sec{padding:55px 6%;background:rgba(28,18,10,.6);backdrop-filter:blur(6px);border-bottom:1px solid rgba(200,131,58,.2)}
+.sec-h{text-align:center;margin-bottom:30px}.sec-h h2{font-size:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;max-width:1200px;margin:0 auto}
+.card{background:rgba(250,246,238,.95);border:2px solid var(--arena);border-radius:20px;padding:24px;text-align:center;color:var(--carbon);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.4);transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--miel)}
+.ico{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:rgba(200,131,58,.14);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.card h3{color:var(--roble);font-size:1.5rem;margin-bottom:6px}
+.card p{font-size:.88rem;color:#555;margin-bottom:12px}
+.desde{color:var(--cedro);font-weight:700;margin-bottom:12px}
+.btn{display:block;background:var(--miel);color:#fff;font-weight:600;padding:12px;border-radius:10px;border:none;width:100%;font-size:.95rem;transition:.3s}
+.card:hover .btn{background:var(--cedro)}
+/* FOTOS */
+.fb{position:relative;height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:rgba(200,131,58,.14);display:flex;align-items:center;justify-content:center}
+.fb .ph{font-size:3rem}
+.fb .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2s ease-in-out}
+.fb .sl.on{opacity:1}
+.card.mini{cursor:default}.card.mini:hover{transform:none;border-color:var(--arena)}
+/* CALCULADORA */
+.calc{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.calc label{font-size:.82rem;font-weight:700;color:var(--roble)}
+.calc input{display:block;width:100px;height:44px;margin-top:4px;text-align:center;font-size:1.1rem;font-weight:700;border:2px solid var(--arena);border-radius:12px}
+.res{background:#fff7ea;border:2px solid var(--miel);border-radius:14px;padding:12px;margin:10px 0;font-size:.92rem;color:var(--roble)}
+.res b{font-size:1.3rem;color:var(--cedro)}
+/* MODALES */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);z-index:2000;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal.on{display:flex}
+.box{background:rgba(250,246,238,.98);color:var(--carbon);border:2px solid var(--miel);border-radius:22px;padding:28px;width:100%;max-width:640px;margin:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.x{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;border:none;background:#e0d8cc;color:var(--roble);font-weight:700}
+.x:hover{background:var(--cedro);color:#fff}
+.box h2{color:var(--roble);font-size:1.8rem;padding-right:40px}
+.dots{display:flex;gap:6px;margin:12px 0 16px}
+.dots i{flex:1;height:6px;border-radius:3px;background:#e0d8cc}.dots i.ok{background:var(--miel)}
+.q{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--roble);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:rgba(200,131,58,.15);color:var(--roble);border-radius:20px;padding:4px 12px;font-size:.82rem;font-weight:600}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.op{background:#fff;border:2px solid var(--arena);border-radius:14px;padding:14px 8px;text-align:center;font-weight:700;font-size:1.05rem;color:var(--roble);transition:.2s}
+.op small{display:block;font-weight:500;font-size:.75rem;color:#777;margin-top:2px}
+.op:hover{border-color:var(--miel);background:#fff7ea;transform:translateY(-2px)}
+.atras{background:none;border:none;color:var(--cedro);font-weight:600;margin-top:16px;font-size:.9rem}
+.cant{display:flex;align-items:center;gap:8px;margin:14px 0}
+.cant button{width:44px;height:44px;border-radius:12px;border:2px solid var(--arena);background:#fff;font-size:1.4rem;font-weight:700;color:var(--roble)}
+.cant input{width:80px;height:44px;text-align:center;font-size:1.2rem;font-weight:700;border:2px solid var(--arena);border-radius:12px}
+.precios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.pr{border-radius:14px;padding:12px;text-align:center;border:2px solid var(--arena);background:#fff}
+.pr.l{border-color:var(--miel);background:#fff7ea}
+.pr small{display:block;font-size:.72rem;text-transform:uppercase;font-weight:700;color:var(--roble)}
+.pr b{font-size:1.4rem;color:var(--cedro)}.pr.l b{font-size:1.6rem}.pr em{display:block;font-size:.78rem;font-style:normal;color:#666}
+.nota{font-size:.78rem;color:#777;margin-bottom:12px}
+.go{background:var(--miel);color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:1rem}
+.go:hover{background:var(--cedro)}.go:disabled{opacity:.5}
+/* CARRITO */
+.fab{position:fixed;right:20px;bottom:20px;z-index:1500;width:60px;height:60px;border-radius:50%;background:var(--miel);border:3px solid var(--crema);font-size:1.6rem;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.bdg{position:absolute;top:-6px;right:-6px;background:var(--roble);color:#fff;font-size:.75rem;font-weight:700;min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--crema)}
+.it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e0d8cc}
+.it h4{font-size:1rem;color:var(--roble)}.it span{font-size:.82rem;color:#666}
+.it .del{background:none;border:none;color:#b00;font-size:1.3rem}
+.env{background:#f3ece0;border-radius:14px;padding:14px;margin:14px 0}
+.env label{font-weight:700;font-size:.88rem;color:var(--roble)}
+.env select,.env input{width:100%;padding:10px;margin-top:6px;border:2px solid var(--arena);border-radius:10px;font-size:.9rem;background:#fff}
+.tot{display:flex;justify-content:space-between;font-size:.95rem;padding:4px 0}
+.tot.g{font-size:1.2rem;font-weight:700;color:var(--cedro)}
+.vacio{text-align:center;padding:30px 0;color:#777}
+.wsp{background:#25D366;color:#fff;margin-top:12px}.wsp:hover{background:#1da851}
+/* CONTACTO */
+.cwrap{display:flex;max-width:1100px;margin:0 auto;gap:60px;align-items:center;justify-content:space-between}
+.cgrid{flex:1.2;display:grid;gap:12px}
+.cbox{flex:.8;display:flex;justify-content:center;align-items:center}
+.castor{max-width:340px;width:100%;filter:drop-shadow(0 15px 25px rgba(0,0,0,.5));animation:flot 4s ease-in-out infinite}
+.cph{width:260px;height:260px;border:2px dashed var(--miel);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--arena);text-align:center;padding:20px;background:rgba(255,255,255,.04);animation:flot 4s ease-in-out infinite}
+@keyframes flot{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.ci{display:flex;gap:14px;align-items:center;background:rgba(250,246,238,.08);border:1px solid rgba(217,196,160,.25);border-radius:14px;padding:14px 18px;color:var(--crema);text-decoration:none;transition:.3s}
+.ci:hover{border-color:var(--miel);background:rgba(200,131,58,.2)}
+.ci.w{background:#25D366;color:#fff;border-color:#25D366}.ci.w:hover{background:#1da851}
+.ci i{font-size:1.8rem;font-style:normal}.ci h4{font-size:1rem}.ci p{font-size:.88rem;opacity:.9}
+footer{text-align:center;padding:22px;font-size:.82rem;color:var(--arena);background:rgba(18,10,5,.9)}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--roble);color:#fff;padding:12px 22px;border-radius:30px;border:1px solid var(--miel);z-index:3000;opacity:0;pointer-events:none;transition:.3s}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:800px){.cwrap{flex-direction:column;gap:30px}}
+@media(max-width:700px){.nav-r a{display:none}.logo{font-size:.9rem}.hero h1{font-size:2rem}.box{padding:22px 18px}.volver{padding:6px 10px}}
+</style>
 </head>
 <body>
+<div class="bg" id="bg"></div><div class="bg-ov"></div>
 
-    <!-- FONDO FIJO ROTATIVO -->
-    <div class="page-bg-slider" id="page-bg-slider"></div>
-    <div class="page-bg-overlay"></div>
+<nav class="nav">
+  <a href="../index.html" class="volver">← Inicio</a>
+  <a href="#" class="logo">La Herradura</a>
+  <div class="nav-r">
+    <a href="#productos">Productos</a><a href="#contacto">Contacto</a>
+    <button class="nav-cart" onclick="abrirCarrito()">🛒 Mi pedido (<span id="n1">0</span>)</button>
+  </div>
+</nav>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <a href="../index.html" class="nav-volver">← Volver al Inicio</a>
-        <a href="../index.html" class="logo">Maderera La Herradura</a>
-        <div class="nav-links">
-            <a href="#catalogo">Catálogo</a>
-            <a href="#contacto">Contacto</a>
-        </div>
-    </nav>
+<main>
+<section class="hero">
+  <p class="sub">Venta de Maderas · Bariloche</p>
+  <h1>Cotizá tu pedido en minutos</h1>
+  <p>Elegí la madera, la medida y el largo. Ves el precio al instante y mandás tu pedido por WhatsApp.</p>
+  <div class="pasos">
+    <div class="paso"><b>1</b>Elegí el producto</div>
+    <div class="paso"><b>2</b>Respondé unas preguntas simples</div>
+    <div class="paso"><b>3</b>Sumalo a tu pedido</div>
+    <div class="paso"><b>4</b>Envialo por WhatsApp</div>
+  </div>
+  
+</section>
 
-    <div class="main-wrapper">
+<section class="sec" id="productos">
+  <div class="sec-h"><p class="sub">Catálogo</p><h2>¿Qué necesitás?</h2></div>
+  <div class="grid" id="grid"></div>
+</section>
 
-        <!-- HERO BANNER Y FLYER PROMOCIONAL -->
-        <section class="hero-section">
-            <div class="hero-content">
-                <h1>Venta de Maderas</h1>
-                <p>Explora nuestras soluciones en maderas, selecciona medidas y calidades, y arma tu pedido directo al WhatsApp.</p>
-            </div>
+<section class="sec" id="carpinteria">
+  <div class="sec-h"><p class="sub">Carpintería a pedido</p><h2>Lo que ya hicimos</h2><p style="color:var(--arena);max-width:620px;margin:8px auto 0">Fabricamos a pedido, según lo que imagines. Mirá algunos de nuestros trabajos y contanos qué necesitás.</p></div>
+  <div class="grid" id="gCarp"></div>
+</section>
 
-            <!-- FLYER / BANNER PROMOCIONAL DE INICIO -->
-            <div class="promo-banner">
-                <div class="promo-banner-text">
-                    <h3>🔥 ¡Super Oferta Destacada en Fenólicos C3!</h3>
-                    <p>¡Llevá el tablero fenólico de 18 mm (Calidad C3) en precio promocional por tiempo limitado para acelerar tu obra!</p>
-                </div>
-                <button type="button" class="promo-btn-oferta" onclick="app.abrirModal('fenolicos')">Ver Oferta →</button>
-            </div>
-        </section>
+<section class="sec" id="contacto">
+  <div class="sec-h"><p class="sub">Contacto</p><h2>¿Dudas? Escribinos</h2></div>
+  <div class="cwrap">
+  <div class="cgrid">
+    <a class="ci w" target="_blank" href="https://wa.me/542944898755?text=Hola!%20Me%20interesa%20recibir%20informaci%C3%B3n%20sobre%20las%20maderas."><i>💬</i><div><h4>WhatsApp (link directo)</h4><p>+54 2944 898755</p></div></a>
+    <a class="ci" target="_blank" href="https://instagram.com/maderera_la_herradura"><i>📸</i><div><h4>Instagram</h4><p>@maderera_la_herradura</p></div></a>
+    <a class="ci" href="mailto:Laherradurabrc@gmail.com"><i>✉️</i><div><h4>Correo electrónico</h4><p>Laherradurabrc@gmail.com</p></div></a>
+    <a class="ci" target="_blank" href="https://maps.app.goo.gl/jrZp5MVb9dFV7VEs9"><i>📍</i><div><h4>Ubicación</h4><p>San José 150, Ñireco, Bariloche<br><small>Cerca de Dirección de Tránsito · calle sin salida</small></p></div></a>
+  </div>
+  <div class="cbox">
+    <div id="phC" class="cph"><div style="font-size:2.5rem;margin-bottom:10px">🪵 🦫</div><strong>¡Espacio del Castor!</strong></div>
+    <img src="../images/castor.png" alt="Castor Maderera La Herradura" class="castor" style="display:none" onerror="this.style.display='none'" onload="this.style.display='block';document.getElementById('phC').style.display='none'">
+  </div>
+</div>
+</section>
+</main>
+<footer>© Maderera La Herradura S.R.L. — San Carlos de Bariloche, Patagonia Argentina.</footer>
 
-        <!-- CATÁLOGO EN BLOQUES DE SOLUCIONES -->
-        <section id="catalogo" class="catalogo-section">
-            <div class="section-header">
-                <h2>Categorías de Productos</h2>
-                <p class="subtitle">Elegí una categoría para cotizar y agregar al carrito</p>
-            </div>
+<button class="fab" onclick="abrirCarrito()" aria-label="Ver mi pedido">🛒<span class="bdg" id="n2">0</span></button>
 
-            <div class="productos-grid" id="productosGrid"></div>
-        </section>
+<!-- ASISTENTE -->
+<div class="modal" id="mWiz" onclick="if(event.target===this)cerrar('mWiz')">
+  <div class="box">
+    <button class="x" onclick="cerrar('mWiz')">✕</button>
+    <h2 id="wT"></h2>
+    <div class="dots" id="wD"></div>
+    <div class="chips" id="wC"></div>
+    <div id="wB"></div>
+  </div>
+</div>
 
-        <!-- MODAL CONFIGURADOR EN CASCADA -->
-        <div class="configurador-modal" id="configModal" onclick="app.cerrarModalPorAfuera(event, 'configModal')">
-            <div class="configurador-contenido" onclick="event.stopPropagation()">
-                <button type="button" class="modal-close-x" onclick="app.cerrarModal()">✕</button>
-                <h2 class="configurador-titulo" id="modalTitulo">Producto</h2>
-                <p class="configurador-subdesc" id="modalDesc"></p>
-
-                <!-- Paso 1: Tamaño / Medida -->
-                <div class="paso-grupo" id="grupoMedidas">
-                    <label class="paso-label" id="labelMedidaText">1. Seleccioná el Tamaño</label>
-                    <div class="opciones-grid" id="opcionesMedidas"></div>
-                </div>
-
-                <!-- Paso 1.5: Largo (Específico para Tirantes) -->
-                <div class="paso-grupo" id="grupoLargos" style="display: none;">
-                    <label class="paso-label">2. Seleccioná el Largo del Tirante</label>
-                    <div class="opciones-grid" id="opcionesLargos"></div>
-                </div>
-
-                <!-- Paso 2: Calidad -->
-                <div class="paso-grupo" id="grupoCalidades">
-                    <label class="paso-label" id="labelCalidadText">3. Seleccioná Calidad</label>
-                    <div class="opciones-grid" id="opcionesCalidades"></div>
-                </div>
-
-                <!-- Paso 3: Cantidad y Precios -->
-                <div class="configurador-footer">
-                    <div class="cantidad-precio-row">
-                        <div class="cantidad-control">
-                            <button type="button" class="cant-btn" onclick="app.cambiarCantidad(-1)">−</button>
-                            <input type="number" id="inputCantidad" class="cant-input" value="1" min="1" onchange="app.actualizarCantidadInput(this.value)">
-                            <button type="button" class="cant-btn" onclick="app.cambiarCantidad(1)">+</button>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--roble-oscuro); font-weight: bold;">Precio Estimado</div>
-                            <div class="precio-final-parcial" id="precioParcial">$0</div>
-                        </div>
-                    </div>
-                    <div class="cuotas-info-box" id="infoCuotasParcial">💡 o 6 cuotas fijas de $0</div>
-                </div>
-
-                <button type="button" class="btn-accion-modal" onclick="app.agregarAlCarrito()">🛒 Agregar al Carrito</button>
-                <button type="button" class="btn-cerrar-modal" onclick="app.cerrarModal()">Cancelar / Cerrar</button>
-            </div>
-        </div>
-
-        <!-- CONTACTO CON CASTOR -->
-        <section id="contacto" class="contacto">
-            <div class="section-header" style="text-align: left; max-width: 1100px; margin: 0 auto 30px auto; padding: 0;">
-                <h2>Iniciá tu proyecto con nosotros</h2>
-                <p class="subtitle">Escribinos o visitanos para recibir asesoramiento personalizado</p>
-            </div>
-
-            <div class="contacto-grid">
-                <div class="contacto-info">
-                    <div class="contacto-list">
-                        <a href="https://wa.me/542944898755?text=Hola!%20Me%20interesa%20recibir%20información%20sobre%20las%20maderas." target="_blank" class="contacto-item wsp-destacado">
-                            <div class="contacto-icono">💬</div>
-                            <div class="contacto-texto">
-                                <h4>WhatsApp (Link Directo)</h4>
-                                <p>+54 2944 898755</p>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/maderera_la_herradura" target="_blank" class="contacto-item">
-                            <div class="contacto-icono">📸</div>
-                            <div class="contacto-texto">
-                                <h4>Instagram</h4>
-                                <p>@maderera_la_herradura</p>
-                            </div>
-                        </a>
-                        <a href="mailto:Laherradurabrc@gmail.com" class="contacto-item">
-                            <div class="contacto-icono">✉️</div>
-                            <div class="contacto-texto">
-                                <h4>Correo Electrónico</h4>
-                                <p>Laherradurabrc@gmail.com</p>
-                            </div>
-                        </a>
-                        <a href="https://maps.app.goo.gl/jrZp5MVb9dFV7VEs9" target="_blank" class="contacto-item">
-                            <div class="contacto-icono">📍</div>
-                            <div class="contacto-texto">
-                                <h4>Ubicación</h4>
-                                <p>San Jose 150, Ñireco, Bariloche</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contacto-castor-box">
-                    <div id="placeholder-castor" class="castor-placeholder">
-                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🪵 🦫</div>
-                        <strong>¡Espacio del Castor!</strong>
-                    </div>
-                    <img src="../images/castor.png" alt="Castor Maderera La Herradura" class="castor-img" style="display: none;" onerror="this.style.display='none';" onload="this.style.display='block'; document.getElementById('placeholder-castor').style.display='none';">
-                </div>
-            </div>
-        </section>
-
+<!-- CARRITO -->
+<div class="modal" id="mCar" onclick="if(event.target===this)cerrar('mCar')">
+  <div class="box">
+    <button class="x" onclick="cerrar('mCar')">✕</button>
+    <h2>Mi pedido</h2>
+    <div id="cItems"></div>
+    <div class="env">
+      <label for="zona">📍 ¿Dónde lo necesitás?</label>
+      <select id="zona" onchange="renderCarrito()"></select>
+      <input type="text" id="dir" placeholder="Calle y altura o referencia (opcional)">
     </div>
+    <div id="cTot"></div>
+    <p class="nota" style="margin-top:10px">El flete es estimado y lo confirmamos por WhatsApp junto con stock y tiempos de entrega.</p>
+    <button class="go wsp" id="bWsp" onclick="enviarWsp()">💬 Enviar pedido por WhatsApp</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
-    <footer>
-        <p>© Maderera La Herradura S.R.L. — San Carlos de Bariloche, Patagonia Argentina.</p>
-    </footer>
+<script>
+/* ============================================================
+   PRECIOS - EDITAR ACÁ CUANDO CAMBIEN
+   Tirantería: precio CONTADO por metro lineal, en el mismo orden que MEDIDAS.
+   El precio de lista se calcula solo: contado x LISTA.
+   ============================================================ */
+const LISTA = 1.40;          // precio de lista = contado + 40%
+const CUOTAS = 6;            // cuotas sin interés
+const RECARGO = 1.25;        // +25% para largos mayores a 5 m
+const LARGO_BASE = 5;        // hasta este largo (m) no hay recargo
+const LARGOS = [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5];
+const MEDIDAS = ['1x6','2x2','2x3','2x4','2x6','3x6','3x8','4x8','6x6','8x8'];
 
-    <!-- CARRITO FLOTANTE -->
-    <div class="carrito-flotante" onclick="app.abrirCarrito()">
-        🛒
-        <div class="carrito-badge" id="carritoBadge">0</div>
-    </div>
+const FACTOR_MACHIMBRE = 1.21; // 1 m² cerrado = 1,21 m² abiertos
+const FOTOS_DIR = '../images/maderas/';   // carpeta de fotos (ver nombres abajo)
+const DEMORA_FOTOS = 3500;                // ms entre foto y foto
 
-    <!-- MODAL CARRITO -->
-    <div class="carrito-modal" id="carritoModal" onclick="app.cerrarModalPorAfuera(event, 'carritoModal')">
-        <div class="carrito-contenido" onclick="event.stopPropagation()">
-            <button type="button" class="modal-close-x" onclick="app.cerrarCarrito()">✕</button>
-            <h2 class="carrito-titulo">Tu Pedido Web</h2>
-            
-            <div class="aviso-pedido-especial">
-                ⚠️ <em>Nota: Los pedidos de maderas se procesan y arman a pedido según disponibilidad en depósito.</em>
-            </div>
+const CAT = [
+  { id:'oregon', nombre:'Tirantería Pino Oregón', icono:'🌲', tipo:'tir', fotos:'oregon',
+    desc:'Tirantes y tablas de Oregón. Elegís medida, terminación y largo.',
+    pr:{ bruto:[3444.84,2296.56,3444.84,4593.12,6889.68,10334.52,14435.52,20120.24,22637.52,43744.00],
+         cep:  [3772.92,2515.28,3772.92,5030.56,7545.84,11318.76,15747.84,21872.00,24606.00,48993.28] } },
+  { id:'pino', nombre:'Tirantería Pino Blanco', icono:'🪵', tipo:'tir', fotos:'pinoblanco',
+    desc:'Tirantes y tablas de Pino Blanco. Elegís medida, terminación y largo.',
+    pr:{ bruto:[1968.48,1312.32,1968.48,2624.64,3936.96,5905.44,7873.92,10498.56,11810.88,20997.12],
+         cep:  [2378.58,1585.72,2378.58,3171.44,4757.16,7135.74,9514.32,12685.76,14271.48,25371.52] } },
+  { id:'feno', nombre:'Fenólicos', icono:'🟫', tipo:'fijo', unidad:'por placa', fotos:'fenolicos',
+    desc:'Placas fenólicas de 12 mm y 18 mm.', q1:'¿Qué espesor?',
+    precios:{ '12 mm':{'C4 Industrial':37500}, '18 mm':{'Scrap':41500,'C4 Industrial':43500,'C3':48500} } },
+  { id:'mach', nombre:'Machimbre', icono:'🏠', tipo:'mach', unidad:'por m² abierto', fotos:'machimbre',
+    desc:'Machimbre para techos y revestimientos. Te calculamos cuántos m² necesitás.', q1:'¿Qué medida?',
+    precios:{ '1/2 x 5"':8500, '3/4 x 5"':12500, '1 x 6"':17000 } },
+  { id:'carp', nombre:'Carpintería a medida', icono:'🚪', tipo:'consulta', fotos:'carpinteria',
+    desc:'Puertas, muebles, mesadas y más, hechos a pedido. Mirá lo que ya hicimos.' }
+];
 
-            <!-- SELECTOR DE ZONA / BARRIO Y FLETE -->
-            <div class="envio-calculador-box">
-                <label for="selectZona">📍 Seleccioná zona o barrio de entrega (Flete desde Ñireco):</label>
-                <select id="selectZona" onchange="app.actualizarFleteEstimado()">
-                    <option value="0">Retiro por Taller (Ñireco - Sin cargo)</option>
-                    <optgroup label="Barrios Céntricos y del Este">
-                        <option value="35000">Centro / Ñireco / Belgrano (Aprox. $35.000)</option>
-                        <option value="50000">B° Frutillar / El Vivero / Mutisias / Lera (Aprox. $50.000)</option>
-                        <option value="60000">B° Las Victorias / Ñireco Este (Aprox. $60.000)</option>
-                    </optgroup>
-                    <optgroup label="Avenida Bustillo / Pioneros">
-                        <option value="65000">KM 1 al 5 - Melipal / Ñielol (Aprox. $65.000)</option>
-                        <option value="95000">KM 5 al 10 - Bonanza / Dos Lunas (Aprox. $95.000)</option>
-                        <option value="150000">KM 10 al 15 - Serena / Pájaro Azul (Aprox. $150.000)</option>
-                        <option value="180000">KM 15 al 20 - Península / San Pedro (Aprox. $180.000)</option>
-                        <option value="220000">KM 20 al 24 - Campanario / Llao Llao (Aprox. $220.000)</option>
-                    </optgroup>
-                    <optgroup label="Otras Zonas">
-                        <option value="120000">Dina Huapi / Ruta 40 Norte (Aprox. $120.000)</option>
-                        <option value="140000">Villa Los Coihues (Aprox. $140.000)</option>
-                    </optgroup>
-                </select>
-                <input type="text" id="inputDireccionExacta" placeholder="Indicá calle, altura o referencia exacta (Ej: Los Ñires 450, B° Vivero)">
-                <div class="flete-estimado-texto" id="textoFleteEstimado">Flete estimado: $0 (Sujeto a confirmación)</div>
-            </div>
+/* Trabajos de carpintería. Fotos: nombre1, nombre2... (ver instrucciones) */
+const CARP = [
+  { n:'Tranqueras y portones', f:'tranqueras', i:'🚧' },
+  { n:'Puertas granero', f:'puertasgranero', i:'🚪' },
+  { n:'Mesas, mesitas y bancos', f:'mesas', i:'🪑' },
+  { n:'Escritorios y estantes', f:'escritorios', i:'🗄️' },
+  { n:'Mesadas, bachas y vanitorys', f:'mesadas', i:'🛁' },
+  { n:'Muebles de cocina', f:'cocina', i:'🍳' }
+];
 
-            <div id="carritoItems"></div>
-            <div class="carrito-total">Total Estimado: <span id="carritoTotalPrecio">$0</span></div>
-            <div id="carritoCuotasTotal" style="text-align: right; font-size: 0.95rem; color: var(--cedro-calido); font-weight: 600; margin-top: 4px;"></div>
+/* Fletes por zona: [texto, precio]. Retiro primero. EDITAR cuando el fletero pase precios fijos por barrio */
+const ZONAS = [
+  ['Retiro', [['Retiro en la maderera: San José 150, zona Ñireco (cerca de Dirección de Tránsito)',0]]],
+  ['Centro y barrios del Este', [['Centro / Ñireco / Belgrano',35000],['Frutillar / El Vivero / Mutisias / Lera',50000],['Las Victorias / Ñireco Este',60000]]],
+  ['Av. Bustillo / Pioneros', [['KM 1 al 5 - Melipal / Ñielol',65000],['KM 5 al 10 - Bonanza / Dos Lunas',95000],['KM 10 al 15 - Serena / Pájaro Azul',150000],['KM 15 al 20 - Península / San Pedro',180000],['KM 20 al 24 - Campanario / Llao Llao',220000]]],
+  ['Otras zonas', [['Dina Huapi / Ruta 40 Norte',120000],['Villa Los Coihues',140000]]]
+];
 
-            <div class="carrito-acciones">
-                <button type="button" class="btn-carrito-accion btn-confirmar" onclick="app.enviarPorWhatsApp()">✓ Enviar Pedido por WhatsApp</button>
-                <button type="button" class="btn-carrito-accion btn-cerrar-carrito" onclick="app.cerrarCarrito()">Cerrar</button>
-            </div>
-        </div>
-    </div>
+/* ============================================================ */
+const WSP = '542944898755';
+const $ = id => document.getElementById(id);
+const $$ = n => '$' + Math.round(n).toLocaleString('es-AR');
+const mTxt = m => m.replace('x', ' x ') + '"';
+const lTxt = l => String(l).replace('.', ',') + ' m';
+let carrito = [];
+try { carrito = JSON.parse(localStorage.getItem('lh_carrito_maderas')) || []; } catch(e) {}
+const guardar = () => { try { localStorage.setItem('lh_carrito_maderas', JSON.stringify(carrito)); } catch(e) {} };
 
-    <div class="notificacion" id="notificacion"></div>
+/* Fondo rotativo */
+[1,2,3,4,5,6,7].map(n=>'maderasindex'+n+'.png').forEach((f,i)=>{
+  const d=document.createElement('div'); d.style.backgroundImage=`url('../images/${f}')`; if(!i)d.className='on'; $('bg').appendChild(d);
+});
+let bi=0; setInterval(()=>{const s=$('bg').children; s[bi].classList.remove('on'); bi=(bi+1)%s.length; s[bi].classList.add('on');},5000);
 
-    <script>
-        function iniciarFondoDinamico() {
-            const fotosFondo = [
-                "../images/maderasindex1.png",
-                "../images/maderasindex2.png",
-                "../images/maderasindex3.png",
-                "../images/maderasindex4.png"
-            ];
-            const container = document.getElementById('page-bg-slider');
-            if (!container) return;
-            
-            fotosFondo.forEach((src, idx) => {
-                const slide = document.createElement('div');
-                slide.className = 'page-bg-slide' + (idx === 0 ? ' activa' : '');
-                slide.style.backgroundImage = `url('${src}')`;
-                container.appendChild(slide);
-            });
+/* Fotos que van pasando suave (nombre1, nombre2... en jpg, jpeg, png o webp) */
+function probar(src){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(src); i.onerror=()=>r(null); i.src=src; }); }
+async function buscarFotos(base){
+  const out=[];
+  for(let n=1;n<=8;n++){
+    let ok=null;
+    for(const e of ['jpg','jpeg','png','webp']){ ok=await probar(FOTOS_DIR+base+n+'.'+e); if(ok) break; }
+    if(!ok) break; out.push(ok);
+  }
+  return out;
+}
+async function montarFotos(box, base){
+  const fotos=await buscarFotos(base); if(!fotos.length) return;
+  box.querySelector('.ph').style.display='none';
+  fotos.forEach((f,i)=>{ const d=document.createElement('div'); d.className='sl'+(i?'':' on'); d.style.backgroundImage=`url('${f}')`; box.appendChild(d); });
+  if(fotos.length<2) return;
+  let k=0; const sl=box.querySelectorAll('.sl');
+  setTimeout(()=>setInterval(()=>{ sl[k].classList.remove('on'); k=(k+1)%sl.length; sl[k].classList.add('on'); },DEMORA_FOTOS),Math.random()*DEMORA_FOTOS);
+}
+function desdeDe(p){
+  if(p.tipo==='tir') return Math.min(...p.pr.bruto.map(x=>x*LARGOS[0]));
+  if(p.tipo==='mach') return Math.min(...Object.values(p.precios));
+  return Math.min(...Object.values(p.precios).flatMap(o=>Object.values(o)));
+}
+$('grid').innerHTML = CAT.map(p=>{
+  const carp=p.tipo==='consulta';
+  const precio = carp ? '<div class="desde">Hecho a pedido</div>' : `<div class="desde">Desde ${$$(desdeDe(p)*LISTA)}</div>`;
+  const clic = carp ? `onclick="location.hash='carpinteria'"` : `onclick="abrir('${p.id}')"`;
+  return `<div class="card" ${clic}><div><div class="fb" data-f="${p.fotos}"><span class="ph">${p.icono}</span></div><h3>${p.nombre}</h3><p>${p.desc}</p></div><div>${precio}<span class="btn">${carp?'Ver trabajos →':'Cotizar →'}</span></div></div>`;
+}).join('');
+$('gCarp').innerHTML = CARP.map(c=>{
+  const msg=encodeURIComponent('Hola! Quiero consultar por: '+c.n+'.');
+  return `<div class="card mini"><div><div class="fb" data-f="${c.f}"><span class="ph">${c.i}</span></div><h3>${c.n}</h3></div><a class="btn" style="text-decoration:none;text-align:center" target="_blank" href="https://wa.me/${WSP}?text=${msg}">Quiero algo así →</a></div>`;
+}).join('');
+document.querySelectorAll('.fb').forEach(b=>montarFotos(b,b.dataset.f));
+$('zona').innerHTML = ZONAS.map(g=>`<optgroup label="${g[0]}">${g[1].map(z=>`<option value="${z[1]}">${z[0]}${z[1]?' (aprox. '+$$(z[1])+')':''}</option>`).join('')}</optgroup>`).join('');
 
-            let idx = 0;
-            const slides = container.querySelectorAll('.page-bg-slide');
-            if (slides.length <= 1) return;
+/* Asistente paso a paso */
+let P=null, sel=[], paso=0, cant=1;
+function pasos(p){
+  if(p.tipo==='tir') return [
+    {k:'Medida', q:'¿Qué medida necesitás? (en pulgadas)', o:()=>MEDIDAS.map(m=>({v:m,t:mTxt(m)}))},
+    {k:'Terminación', q:'¿En bruto o cepillado?', o:()=>[{v:'bruto',t:'En bruto',s:'Sin cepillar'},{v:'cep',t:'Cepillado',s:'Lisa, lista para usar'}]},
+    {k:'Largo', q:'¿Qué largo necesitás?', o:()=>LARGOS.map(l=>({v:l,t:lTxt(l),s:l>LARGO_BASE?'+25% por largo':''}))}
+  ];
+  if(p.tipo==='mach') return [{k:'Medida', q:p.q1, o:()=>Object.keys(p.precios).map(v=>({v,t:v,s:$$(p.precios[v])+' / m²'}))}];
+  return [
+    {k:'Espesor', q:p.q1, o:()=>Object.keys(p.precios).map(v=>({v,t:v}))},
+    {k:'Calidad', q:'¿Qué calidad?', o:()=>Object.keys(p.precios[sel[0]]).map(v=>({v,t:v,s:$$(p.precios[sel[0]][v])}))}
+  ];
+}
+function txtSel(i){ const v=sel[i]; if(P.tipo!=='tir') return v; return i===0?mTxt(v):i===1?(v==='bruto'?'En bruto':'Cepillado'):lTxt(v); }
+function unitario(){
+  if(P.tipo==='tir'){ const [m,t,l]=sel; return P.pr[t][MEDIDAS.indexOf(m)]*l*(l>LARGO_BASE?RECARGO:1); }
+  if(P.tipo==='mach') return P.precios[sel[0]];
+  return P.precios[sel[0]][sel[1]];
+}
+function abrir(id){ P=CAT.find(c=>c.id===id); sel=[]; paso=0; cant=1; $('wT').textContent=P.nombre; $('mWiz').classList.add('on'); dibujar(); }
+function cerrar(id){ $(id).classList.remove('on'); }
+function elegir(i){ const o=pasos(P)[paso].o()[i]; sel[paso]=o.v; sel.length=paso+1; paso++; dibujar(); }
+function atras(){ if(paso>0){ paso--; sel.length=paso; dibujar(); } }
+function dibujar(){
+  const ps=pasos(P), n=ps.length;
+  $('wD').innerHTML = ps.concat([0]).map((_,i)=>`<i class="${i<=paso?'ok':''}"></i>`).join('');
+  $('wC').innerHTML = sel.slice(0,paso).map((_,i)=>`<span class="chip">${ps[i].k}: ${txtSel(i)}</span>`).join('');
+  const back = paso>0 ? '<button class="atras" onclick="atras()">← Volver atrás</button>' : '';
+  if(paso<n){
+    $('wB').innerHTML = `<div class="q">${paso+1}. ${ps[paso].q}</div><div class="ops">${ps[paso].o().map((o,i)=>`<button class="op" onclick="elegir(${i})">${o.t}${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>${back}`;
+  } else if(P.tipo==='mach'){
+    cant=0;
+    $('wB').innerHTML = `<div class="q">2. ¿Cuántos m² querés revestir?</div>
+      <div class="calc"><label>Ancho (m)<input type="number" id="ca" min="0" step="0.1" inputmode="decimal" oninput="calcM()"></label><span>×</span><label>Largo (m)<input type="number" id="cl" min="0" step="0.1" inputmode="decimal" oninput="calcM()"></label></div>
+      <div class="calc"><label>o si ya sabés los m²<input type="number" id="cm" min="0" step="0.1" inputmode="decimal" oninput="calcM()"></label></div>
+      <div id="cR"></div><div class="precios" id="wP"></div>
+      <p class="nota">Vendemos por m² abierto: 1 m² abierto cubre menos que 1 m² ya colocado, por eso calculamos un 21% más. Lista: hasta ${CUOTAS} cuotas sin interés. Contado: efectivo o transferencia.</p>
+      <button class="go" id="bAg" onclick="agregar()" disabled>🛒 Agregar a mi pedido</button>${back}`;
+    calcM();
+  } else {
+    $('wB').innerHTML = `<div class="q">${n+1}. ¿Cuántas unidades?</div>
+      <div class="cant"><button onclick="cambiar(-1)">−</button><input type="number" id="cant" min="1" value="${cant}" onchange="fijar(this.value)"><button onclick="cambiar(1)">+</button></div>
+      <div class="precios" id="wP"></div>
+      <p class="nota">${P.tipo==='tir'?'Los precios son por unidad del largo elegido. Largos de más de 6,5 m: consultanos por WhatsApp. ':'Precio '+P.unidad+'. '}Lista: hasta ${CUOTAS} cuotas sin interés. Contado: efectivo o transferencia.</p>
+      <button class="go" onclick="agregar()">🛒 Agregar a mi pedido</button>${back}`;
+    precios();
+  }
+}
+function calcM(){
+  const m=parseFloat($('cm').value), a=parseFloat($('ca').value), l=parseFloat($('cl').value);
+  const sup = m>0 ? m : (a>0&&l>0 ? a*l : 0);
+  cant = sup>0 ? Math.round(sup*FACTOR_MACHIMBRE) : 0;
+  $('cR').innerHTML = sup>0 ? `<div class="res">Superficie a cubrir: <b>${String(+sup.toFixed(2)).replace('.',',')} m²</b><br>Necesitás: <b>${cant} m²</b> de machimbre (abierto)</div>` : '';
+  $('bAg').disabled = !cant;
+  if(cant) precios(); else $('wP').innerHTML='';
+}
 
-            setInterval(() => {
-                slides[idx].classList.remove('activa');
-                idx = (idx + 1) % slides.length;
-                slides[idx].classList.add('activa');
-            }, 5000);
-        }
+function totales(){ const c=Math.round(unitario()*cant); return {c, l:Math.round(c*LISTA)}; }
+function precios(){ const t=totales(); $('wP').innerHTML=`<div class="pr l"><small>Precio de lista</small><b>${$$(t.l)}</b><em>${CUOTAS} cuotas sin interés de ${$$(t.l/CUOTAS)}</em></div><div class="pr"><small>Contado / transferencia</small><b>${$$(t.c)}</b></div>`; }
+function cambiar(d){ fijar(cant+d); }
+function fijar(v){ cant=Math.max(1,parseInt(v)||1); $('cant').value=cant; precios(); }
+function agregar(){
+  const t=totales(); const ps=pasos(P);
+  carrito.push({nombre:P.nombre, det:sel.map((_,i)=>txtSel(i)).join(' · '), cant, u:P.tipo==='mach'?'m²':'u.', c:t.c, l:t.l});
+  guardar(); badge(); cerrar('mWiz'); toast('✅ Agregado a tu pedido');
+}
 
-        // BASE DE DATOS DE PRODUCTOS CON CLAVES INTERNAS SEGURAS
-        const productosMaderas = [
-            {
-                id: 'fenolicos',
-                nombre: 'Fenólicos',
-                icono: '🪵',
-                descripcion: 'Tableros fenólicos de alta resistencia. 12mm (C4 Industrial) y 18mm (Scrap, C4 Industrial y C3 en Oferta).',
-                medidaLabel: 'el Tamaño (Espesor)',
-                esTirante: false,
-                precios: {
-                    '12 mm': { 'C4 Industrial': 37500 },
-                    '18 mm': { 'Scrap': 40500, 'C4 Industrial': 42500, '⚡ C3 (OFERTA PROMO)': 41500 }
-                }
-            },
-            {
-                id: 'tirantes',
-                nombre: 'Tirantes y Vigas',
-                icono: '📏',
-                descripcion: 'Madera dimensionada de excelente escuadría. Elegí tamaño (2x2, 2x4, 2x6) y el largo (2m, 3m, 4m).',
-                medidaLabel: 'el Tamaño (Escuadría)',
-                esTirante: true,
-                largosDisponibles: ['2 metros', '3 metros', '4 metros'],
-                precios: {
-                    '2 x 2" (Clavadera)': { 
-                        'Pino Nacional': { '2 metros': 1800, '3 metros': 2700, '4 metros': 3600 } 
-                    },
-                    '2 x 4"': { 
-                        'Pino Oregón': { '2 metros': 3500, '3 metros': 5250, '4 metros': 7000 },
-                        'Pino Nacional': { '2 metros': 2600, '3 metros': 3900, '4 metros': 5200 }
-                    },
-                    '2 x 6"': { 
-                        'Pino Oregón': { '2 metros': 5200, '3 metros': 7800, '4 metros': 10400 },
-                        'Pino Nacional': { '2 metros': 3800, '3 metros': 5700, '4 metros': 7600 }
-                    }
-                }
-            },
-            {
-                id: 'machimbre',
-                nombre: 'Machimbre',
-                icono: '🏠',
-                descripcion: 'Tableros machimbrados cepillados de primera calidad para techos y revestimientos (Largo estándar: 3m).',
-                medidaLabel: 'el Tamaño (Ancho / Espesor)',
-                esTirante: false,
-                precios: {
-                    '1/2 x 5"': { '1era Calidad': 8000, '2da Calidad': 5000 },
-                    '3/4 x 5"': { '1era Calidad': 12500 },
-                    '1 x 6"': { '1era Calidad': 17000 }
-                }
-            },
-            {
-                id: 'tablas',
-                nombre: 'Tablas y Listones',
-                icono: '📋',
-                descripcion: 'Tablas cepilladas para múltiples aplicaciones en obra, cercos y construcciones auxiliares.',
-                medidaLabel: 'el Tamaño (Medida)',
-                esTirante: false,
-                precios: {
-                    '1 x 6"': { 'Estándar': 1845 },
-                    '1 x 4"': { 'Estándar': 595 },
-                    '1 x 2"': { 'Estándar': 300 }
-                }
-            }
-        ];
-
-        const app = {
-            carrito: JSON.parse(localStorage.getItem('maderera_carrito_maderas')) || [],
-            prodActual: null,
-            seleccionMedida: null,
-            seleccionLargo: null,
-            seleccionCalidad: null,
-            cantidad: 1,
-            fleteCosto: 0,
-
-            init() {
-                iniciarFondoDinamico();
-                this.renderizarGrid();
-                this.actualizarBadge();
-            },
-
-            guardarMemoria() {
-                localStorage.setItem('maderera_carrito_maderas', JSON.stringify(this.carrito));
-            },
-
-            renderizarGrid() {
-                const grid = document.getElementById('productosGrid');
-                grid.innerHTML = productosMaderas.map(p => {
-                    const primeraMedida = Object.keys(p.precios)[0];
-                    let primerPrecio = 0;
-                    if (p.esTirante) {
-                        const primeraCalidad = Object.keys(p.precios[primeraMedida])[0];
-                        const primerLargo = Object.keys(p.precios[primeraMedida][primeraCalidad])[0];
-                        primerPrecio = p.precios[primeraMedida][primeraCalidad][primerLargo];
-                    } else {
-                        const primeraCalidad = Object.keys(p.precios[primeraMedida])[0];
-                        primerPrecio = p.precios[primeraMedida][primeraCalidad];
-                    }
-
-                    return `
-                        <div class="producto-card" onclick="app.abrirModal('${p.id}')">
-                            <div class="producto-icon-box">${p.icono}</div>
-                            <h3>${p.nombre}</h3>
-                            <p class="producto-desc-breve">${p.descripcion}</p>
-                            <div class="producto-precio">Desde $${primerPrecio.toLocaleString('es-AR')}</div>
-                            <span class="producto-btn">Configurar y Comprar →</span>
-                        </div>
-                    `;
-                }).join('');
-            },
-
-            abrirModal(id) {
-                this.prodActual = productosMaderas.find(p => p.id === id);
-                this.cantidad = 1;
-                document.getElementById('inputCantidad').value = 1;
-
-                document.getElementById('modalTitulo').textContent = this.prodActual.nombre;
-                document.getElementById('modalDesc').textContent = this.prodActual.descripcion;
-                document.getElementById('labelMedidaText').textContent = `1. Seleccioná ${this.prodActual.medidaLabel}`;
-
-                // Configurar largos si es tirante
-                const grupoLargos = document.getElementById('grupoLargos');
-                if (this.prodActual.esTirante) {
-                    grupoLargos.style.display = 'block';
-                    const containerLargos = document.getElementById('opcionesLargos');
-                    containerLargos.innerHTML = this.prodActual.largosDisponibles.map(l => `
-                        <button type="button" class="opcion-btn" data-largo-btn="${l}" onclick="app.elegirLargo('${l}')">${l}</button>
-                    `).join('');
-                    this.seleccionLargo = this.prodActual.largosDisponibles[0];
-                } else {
-                    grupoLargos.style.display = 'none';
-                    this.seleccionLargo = null;
-                }
-
-                // Renderizar medidas usando codificación en atributos data para evitar roturas por caracteres especiales o comillas
-                const medidasDisponibles = Object.keys(this.prodActual.precios);
-                const containerMedidas = document.getElementById('opcionesMedidas');
-                containerMedidas.innerHTML = medidasDisponibles.map(m => {
-                    const encodedMedida = encodeURIComponent(m);
-                    return `<button type="button" class="opcion-btn" data-medida-btn="${encodedMedida}" onclick="app.elegirMedidaFromEncoded('${encodedMedida}')">${m}</button>`;
-                }).join('');
-
-                // Seleccionar por defecto la primera medida
-                this.elegirMedida(medidasDisponibles[0]);
-                document.getElementById('configModal').classList.add('active');
-            },
-
-            elegirMedidaFromEncoded(encodedMedida) {
-                const medida = decodeURIComponent(encodedMedida);
-                this.elegirMedida(medida);
-            },
-
-            elegirMedida(medida) {
-                this.seleccionMedida = medida;
-                
-                // Marcar visualmente el botón correcto comparando data-medida-btn
-                const botonesMedida = document.querySelectorAll('#opcionesMedidas .opcion-btn');
-                botonesMedida.forEach(b => {
-                    const btnMedidaDecoded = decodeURIComponent(b.getAttribute('data-medida-btn'));
-                    if (btnMedidaDecoded === medida) {
-                        b.classList.add('active');
-                    } else {
-                        b.classList.remove('active');
-                    }
-                });
-
-                // Cargar calidades asociadas estrictamente a esta medida
-                const calidadesObj = this.prodActual.precios[medida] || {};
-                const calidades = Object.keys(calidadesObj);
-
-                const containerCalidades = document.getElementById('opcionesCalidades');
-                containerCalidades.innerHTML = calidades.map(c => {
-                    const encodedCalidad = encodeURIComponent(c);
-                    return `<button type="button" class="opcion-btn" data-calidad-btn="${encodedCalidad}" onclick="app.elegirCalidadFromEncoded('${encodedCalidad}')">${c}</button>`;
-                }).join('');
-
-                if (calidades.length > 0) {
-                    this.elegirCalidad(calidades[0]);
-                }
-            },
-
-            elegirCalidadFromEncoded(encodedCalidad) {
-                const calidad = decodeURIComponent(encodedCalidad);
-                this.elegirCalidad(calidad);
-            },
-
-            elegirLargo(largo) {
-                this.seleccionLargo = largo;
-                const botonesLargo = document.querySelectorAll('#opcionesLargos .opcion-btn');
-                botonesLargo.forEach(b => {
-                    if (b.getAttribute('data-largo-btn') === largo) {
-                        b.classList.add('active');
-                    } else {
-                        b.classList.remove('active');
-                    }
-                });
-                this.calcularPrecioModal();
-            },
-
-            elegirCalidad(calidad) {
-                this.seleccionCalidad = calidad;
-                const botonesCalidad = document.querySelectorAll('#opcionesCalidades .opcion-btn');
-                botonesCalidad.forEach(b => {
-                    const btnCalidadDecoded = decodeURIComponent(b.getAttribute('data-calidad-btn'));
-                    if (btnCalidadDecoded === calidad) {
-                        b.classList.add('active');
-                    } else {
-                        b.classList.remove('active');
-                    }
-                });
-                this.calcularPrecioModal();
-            },
-
-            cambiarCantidad(delta) {
-                if (this.cantidad + delta >= 1) {
-                    this.cantidad += delta;
-                    document.getElementById('inputCantidad').value = this.cantidad;
-                    this.calcularPrecioModal();
-                }
-            },
-
-            actualizarCantidadInput(val) {
-                const parsed = parseInt(val);
-                this.cantidad = isNaN(parsed) || parsed < 1 ? 1 : parsed;
-                document.getElementById('inputCantidad').value = this.cantidad;
-                this.calcularPrecioModal();
-            },
-
-            calcularPrecioModal() {
-                if (!this.prodActual) return;
-                let unitario = 0;
-
-                if (this.prodActual.esTirante) {
-                    if (this.seleccionMedida && this.seleccionCalidad && this.seleccionLargo) {
-                        unitario = this.prodActual.precios?.[this.seleccionMedida]?.[this.seleccionCalidad]?.[this.seleccionLargo] || 0;
-                    }
-                } else {
-                    if (this.seleccionMedida && this.seleccionCalidad) {
-                        unitario = this.prodActual.precios?.[this.seleccionMedida]?.[this.seleccionCalidad] || 0;
-                    }
-                }
-
-                const totalContado = unitario * this.cantidad;
-                const totalCuotas = totalContado * 1.40;
-                const valorCuota = totalCuotas / 6;
-
-                document.getElementById('precioParcial').textContent = `$${totalContado.toLocaleString('es-AR')}`;
-                document.getElementById('infoCuotasParcial').textContent = `💡 o 6 cuotas fijas de $${Math.round(valorCuota).toLocaleString('es-AR')}`;
-            },
-
-            agregarAlCarrito() {
-                if (!this.prodActual) return;
-                let unitario = 0;
-
-                if (this.prodActual.esTirante) {
-                    if (this.seleccionMedida && this.seleccionCalidad && this.seleccionLargo) {
-                        unitario = this.prodActual.precios?.[this.seleccionMedida]?.[this.seleccionCalidad]?.[this.seleccionLargo] || 0;
-                    }
-                } else {
-                    if (this.seleccionMedida && this.seleccionCalidad) {
-                        unitario = this.prodActual.precios?.[this.seleccionMedida]?.[this.seleccionCalidad] || 0;
-                    }
-                }
-
-                if (unitario === 0) return;
-
-                const totalContado = unitario * this.cantidad;
-                const totalCuotas = totalContado * 1.40;
-
-                const item = {
-                    nombre: this.prodActual.nombre,
-                    medida: this.seleccionMedida,
-                    largo: this.seleccionLargo,
-                    calidad: this.seleccionCalidad,
-                    cantidad: this.cantidad,
-                    precioTotal: totalContado,
-                    precioCuotas: totalCuotas
-                };
-
-                this.carrito.push(item);
-                this.guardarMemoria();
-                this.actualizarBadge();
-                this.mostrarNotificacion('✅ Producto agregado al carrito');
-                this.cerrarModal();
-            },
-
-            cerrarModal() {
-                document.getElementById('configModal').classList.remove('active');
-                this.prodActual = null;
-            },
-
-            cerrarCarrito() {
-                document.getElementById('carritoModal').classList.remove('active');
-            },
-
-            cerrarModalPorAfuera(event, modalId) {
-                if (event.target.id === modalId) {
-                    if (modalId === 'configModal') this.cerrarModal();
-                    if (modalId === 'carritoModal') this.cerrarCarrito();
-                }
-            },
-
-            abrirCarrito() {
-                document.getElementById('carritoModal').classList.add('active');
-                this.renderizarCarritoModal();
-            },
-
-            actualizarFleteEstimado() {
-                const select = document.getElementById('selectZona');
-                this.fleteCosto = parseInt(select.value) || 0;
-                if (this.fleteCosto === 0) {
-                    document.getElementById('textoFleteEstimado').textContent = `Retiro en taller (Ñireco) - Sin cargo`;
-                } else {
-                    document.getElementById('textoFleteEstimado').textContent = `Flete estimado seleccionado: $${this.fleteCosto.toLocaleString('es-AR')} (Sujeto a confirmación)`;
-                }
-                this.renderizarCarritoModal();
-            },
-
-            renderizarCarritoModal() {
-                const container = document.getElementById('carritoItems');
-                if (this.carrito.length === 0) {
-                    container.innerHTML = '<div class="carrito-vacio">Tu carrito está vacío 🛒</div>';
-                    document.getElementById('carritoTotalPrecio').textContent = '$0';
-                    document.getElementById('carritoCuotasTotal').textContent = '';
-                    return;
-                }
-
-                let totalContado = 0;
-                let totalCuotas = 0;
-
-                container.innerHTML = this.carrito.map((item, idx) => {
-                    totalContado += item.precioTotal;
-                    totalCuotas += item.precioCuotas;
-                    const detalles = [item.medida, item.largo, item.calidad].filter(Boolean).join(' • ');
-                    return `
-                        <div class="carrito-item">
-                            <div class="carrito-item-info">
-                                <h4>${item.nombre}</h4>
-                                <div class="carrito-item-detalle">Cant: ${item.cantidad} | ${detalles}</div>
-                            </div>
-                            <div>
-                                <span class="carrito-item-precio">$${item.precioTotal.toLocaleString('es-AR')}</span>
-                                <button type="button" class="carrito-item-eliminar" onclick="app.eliminarItem(${idx})">×</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                const granTotalContado = totalContado + this.fleteCosto;
-                const granTotalCuotas = totalCuotas + (this.fleteCosto > 0 ? this.fleteCosto * 1.40 : 0);
-                const cuotaMensual = granTotalCuotas / 6;
-
-                document.getElementById('carritoTotalPrecio').textContent = `$${granTotalContado.toLocaleString('es-AR')}` + (this.fleteCosto > 0 ? ` (Incluye flete Aprox.)` : '');
-                document.getElementById('carritoCuotasTotal').textContent = `💡 O 6 cuotas fijas de $${Math.round(cuotaMensual).toLocaleString('es-AR')}`;
-            },
-
-            eliminarItem(idx) {
-                this.carrito.splice(idx, 1);
-                this.guardarMemoria();
-                this.actualizarBadge();
-                this.renderizarCarritoModal();
-                this.mostrarNotificacion('❌ Producto eliminado');
-            },
-
-            actualizarBadge() {
-                const total = this.carrito.reduce((acc, i) => acc + i.cantidad, 0);
-                document.getElementById('carritoBadge').textContent = total;
-            },
-
-            enviarPorWhatsApp() {
-                if (this.carrito.length === 0) return;
-                const selectZona = document.getElementById('selectZona');
-                const zonaTexto = selectZona.options[selectZona.selectedIndex].text;
-                const direccionExacta = document.getElementById('inputDireccionExacta').value.trim();
-
-                let mensaje = '🛒 *PEDIDO DE MADERAS - LA HERRADURA* 🛒\n\n';
-                let totalContado = 0;
-                let totalCuotas = 0;
-
-                this.carrito.forEach(item => {
-                    totalContado += item.precioTotal;
-                    totalCuotas += item.precioCuotas;
-                    const detalles = [item.medida, item.largo, item.calidad].filter(Boolean).join(' • ');
-                    mensaje += `📦 *${item.nombre}*\n  Cantidad: ${item.cantidad}\n  Opciones: ${detallas}\n  Subtotal: $${item.precioTotal.toLocaleString('es-AR')}\n\n`;
-                });
-
-                const granTotalContado = totalContado + this.fleteCosto;
-                const granTotalCuotas = totalCuotas + (this.fleteCosto > 0 ? this.fleteCosto * 1.40 : 0);
-                const cuotaMensual = granTotalCuotas / 6;
-
-                mensaje += `📍 *LOGÍSTICA / ENTREGA:*\n  • Zona: ${zonaTexto}\n  • Ref. Exacta: ${direccionExacta || 'No especificada'}\n  • Flete Estimado: $${this.fleteCosto.toLocaleString('es-AR')}\n\n`;
-                mensaje += `💰 *TOTALES ESTIMADOS:*\n  • Total Contado / Transf: $${granTotalContado.toLocaleString('es-AR')}\n  • Financiado: 6 cuotas de $${Math.round(cuotaMensual).toLocaleString('es-AR')}\n\n`;
-                mensaje += `⚠️ *Nota:* Pedido sujeto a confirmación de stock y armado en taller (Ñireco, Bariloche).`;
-
-                window.open(`https://wa.me/542944898755?text=${encodeURIComponent(mensaje)}`, '_blank');
-            },
-
-            mostrarNotificacion(msg) {
-                const notif = document.getElementById('notificacion');
-                notif.textContent = msg;
-                notif.classList.add('show');
-                setTimeout(() => notif.classList.remove('show'), 3000);
-            }
-        };
-
-        window.addEventListener('DOMContentLoaded', () => app.init());
-    </script>
+/* Carrito */
+function badge(){ const n=carrito.length; $('n1').textContent=n; $('n2').textContent=n; }
+function abrirCarrito(){ renderCarrito(); $('mCar').classList.add('on'); }
+function quitar(i){ carrito.splice(i,1); guardar(); badge(); renderCarrito(); }
+function renderCarrito(){
+  const flete=parseInt($('zona').value)||0;
+  if(!carrito.length){ $('cItems').innerHTML='<div class="vacio">Tu pedido está vacío 🛒<br>Elegí un producto para empezar.</div>'; $('cTot').innerHTML=''; $('bWsp').disabled=true; return; }
+  $('bWsp').disabled=false;
+  $('cItems').innerHTML=carrito.map((it,i)=>`<div class="it"><div><h4>${it.nombre}</h4><span>${it.cant} ${it.u||'u.'} · ${it.det}</span></div><div style="text-align:right"><b>${$$(it.l)}</b><br><button class="del" onclick="quitar(${i})" aria-label="Quitar">🗑</button></div></div>`).join('');
+  const c=carrito.reduce((a,i)=>a+i.c,0), l=carrito.reduce((a,i)=>a+i.l,0);
+  const tc=c+flete, tl=l+Math.round(flete*LISTA);
+  $('cTot').innerHTML=(flete?`<div class="tot"><span>Flete estimado</span><span>${$$(flete)}</span></div>`:'')+
+    `<div class="tot g"><span>Total de lista</span><span>${$$(tl)}</span></div><div class="tot"><span>${CUOTAS} cuotas sin interés de</span><span>${$$(tl/CUOTAS)}</span></div>`+
+    `<div class="tot"><span>Total contado / transferencia</span><span>${$$(tc)}</span></div>`;
+}
+function enviarWsp(){
+  if(!carrito.length) return;
+  const z=$('zona'), zt=z.options[z.selectedIndex].text, flete=parseInt(z.value)||0, dir=$('dir').value.trim();
+  let m='🛒 *PEDIDO DE MADERAS - LA HERRADURA*\n\n';
+  carrito.forEach(it=>{ m+=`📦 *${it.nombre}*\n  ${it.cant} ${it.u||'u.'} · ${it.det}\n  Lista: ${$$(it.l)} · Contado: ${$$(it.c)}\n\n`; });
+  const c=carrito.reduce((a,i)=>a+i.c,0)+flete, l=carrito.reduce((a,i)=>a+i.l,0)+Math.round(flete*LISTA);
+  m+=`📍 *Entrega:* ${zt}\n  Ref.: ${dir||'No especificada'}\n\n💰 *Totales estimados:*\n  • Lista: ${$$(l)} (${CUOTAS} cuotas sin interés de ${$$(l/CUOTAS)})\n  • Contado / transferencia: ${$$(c)}\n\n⚠️ Sujeto a confirmación de stock y tiempos de entrega.`;
+  window.open(`https://wa.me/${WSP}?text=${encodeURIComponent(m)}`,'_blank');
+}
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(()=>e.classList.remove('on'),2500); }
+badge();
+</script>
 </body>
 </html>
